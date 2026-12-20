@@ -1,0 +1,8 @@
+{
+  "name": "WhatsApp Cloud Manager",
+  "description": "Official WhatsApp Cloud API dashboard for managing phone numbers, templates, and message analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

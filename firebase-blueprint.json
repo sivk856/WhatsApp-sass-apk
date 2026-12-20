@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe workspace profile for a Firebase-authenticated user (no PII such as email or phone).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown inside the workspace.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "workspaceName": {
+          "type": "string",
+          "description": "Business or agency workspace label.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo HTTPS URL.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["ownerId", "displayName", "workspaceName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only PII document isolated from the public profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the private record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the private record was last updated."
+        }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "CloudContact": {
+      "title": "CloudContact",
+      "description": "Cloud-synced WhatsApp CRM contact owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Customer display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "E.164 formatted WhatsApp phone number.",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^\\+?[0-9\\s\\-()]{7,20}$"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 10 audience tags."
+        },
+        "optedOut": {
+          "type": "boolean",
+          "description": "Whether the contact opted out from broadcasts."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Short CRM notes for the contact.",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the contact was synced."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the contact was last updated."
+        }
+      },
+      "required": ["ownerId", "name", "phone", "tags", "optedOut", "notes", "createdAt", "updatedAt"]
+    },
+    "CloudTemplate": {
+      "title": "CloudTemplate",
+      "description": "Cloud-synced WhatsApp message template owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Lowercase underscore Meta template name.",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "category": {
+          "type": "string",
+          "description": "Meta template category.",
+          "enum": ["MARKETING", "UTILITY", "AUTHENTICATION"]
+        },
+        "language": {
+          "type": "string",
+          "description": "Locale code such as en_US or hi.",
+          "minLength": 2,
+          "maxLength": 16,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Template approval status.",
+          "enum": ["APPROVED", "PENDING", "REJECTED"]
+        },
+        "content": {
+          "type": "string",
+          "description": "Template body text.",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the template was synced."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the template was last updated."
+        }
+      },
+      "required": ["ownerId", "name", "category", "language", "status", "content", "createdAt", "updatedAt"]
+    },
+    "CloudAiConfig": {
+      "title": "CloudAiConfig",
+      "description": "Cloud-synced AI support agent configuration owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether AI auto-reply is enabled."
+        },
+        "systemPrompt": {
+          "type": "string",
+          "description": "Business instructions for the AI assistant.",
+          "maxLength": 4000
+        },
+        "greetingMessage": {
+          "type": "string",
+          "description": "Default greeting message for new conversations.",
+          "maxLength": 500
+        },
+        "handoffKeywords": {
+          "type": "array",
+          "description": "Bounded list of up to 10 human handoff trigger keywords."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated."
+        }
+      },
+      "required": ["ownerId", "enabled", "systemPrompt", "greetingMessage", "handoffKeywords", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Workspace profile for each Firebase-authenticated user (PII isolated to /private/info)."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII record containing verified email."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/CloudContact" },
+      "description": "Owner-scoped cloud backup of WhatsApp CRM contacts."
+    },
+    "/users/{userId}/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/CloudTemplate" },
+      "description": "Owner-scoped cloud backup of WhatsApp message templates."
+    },
+    "/users/{userId}/aiConfig/{configId}": {
+      "schema": { "$ref": "#/entities/CloudAiConfig" },
+      "description": "Owner-scoped AI support agent configuration."
+    },
+    "/admins/{adminUid}": {
+      "schema": "string",
+      "description": "Read-only admin registry managed solely via Firebase Console."
+    }
+  }
+}
